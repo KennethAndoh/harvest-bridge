@@ -28,16 +28,27 @@
   onScroll();
 
   /* ========================================================================
-     2. Mobile Drawer
+     2. Animated Mobile Dropdown Drawer
      ======================================================================== */
   const navToggle = document.getElementById('nav-toggle');
   const mobileDrawer = document.getElementById('mobile-drawer');
+  let mobileBackdrop = null;
+
+  if (mobileDrawer && header) {
+    mobileBackdrop = document.createElement('div');
+    mobileBackdrop.className = 'mobile-nav-backdrop';
+    mobileBackdrop.setAttribute('aria-hidden', 'true');
+    header.insertAdjacentElement('afterend', mobileBackdrop);
+  }
 
   function toggleDrawer(open) {
     if (!navToggle || !mobileDrawer) return;
     navToggle.setAttribute('aria-expanded', String(open));
     mobileDrawer.setAttribute('aria-hidden', String(!open));
     mobileDrawer.classList.toggle('is-open', open);
+    if (mobileBackdrop) {
+      mobileBackdrop.classList.toggle('is-open', open);
+    }
   }
 
   if (navToggle && mobileDrawer) {
@@ -46,12 +57,20 @@
       toggleDrawer(!isOpen);
     });
 
+    if (mobileBackdrop) {
+      mobileBackdrop.addEventListener('click', () => toggleDrawer(false));
+    }
+
     mobileDrawer.querySelectorAll('a').forEach((el) => {
       el.addEventListener('click', () => toggleDrawer(false));
     });
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') toggleDrawer(false);
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 1060) toggleDrawer(false);
     });
   }
 
