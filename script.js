@@ -85,7 +85,9 @@
         'Smallholder farmers sustain Ghana’s food systems yet remain constrained by limited access to affordable credit and reliable buyers to expand production sustainably.',
       meta: 'Focus: Agriculture & Food Security',
       ctaText: 'Go to The Challenge',
-      ctaHref: 'challenge.html'
+      ctaHref: 'challenge.html',
+      photoSrc: 'assets/images/WORK.jpeg',
+      photoAlt: 'Smallholder farmers cultivating green vegetable crops in Ghana'
     },
     {
       label: 'HBDC Resource Bridge',
@@ -94,7 +96,9 @@
         'We examine how development partners, financial institutions, private-sector organisations and foundations can mobilise targeted resources for smallholder impact.',
       meta: '3 Categorised Donor Pathways',
       ctaText: 'Go to Donor Directory',
-      ctaHref: 'donors.html'
+      ctaHref: 'donors.html',
+      photoSrc: 'assets/images/WORK3.jpg',
+      photoAlt: 'Smallholder farmer and tractor operator representing access to agricultural finance and equipment'
     },
     {
       label: 'Featured Organisation',
@@ -103,7 +107,9 @@
         'Explore AGRA’s contribution to agricultural transformation in Ghana alongside practical lessons on funding partnerships and donor stewardship.',
       meta: 'Page 04 Spotlight',
       ctaText: 'Go to Featured Organisation',
-      ctaHref: 'featured-organisation.html'
+      ctaHref: 'featured-organisation.html',
+      photoSrc: 'assets/images/WORK5.webp',
+      photoAlt: 'Farmer and agricultural field partner collaborating in a green crop field'
     }
   ];
 
@@ -113,6 +119,7 @@
   const stageText = document.getElementById('stage-text');
   const stageMeta = document.getElementById('stage-meta');
   const stageCta = document.getElementById('stage-cta');
+  const stagePhoto = document.querySelector('.hero-stage__photo');
 
   stageTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
@@ -130,6 +137,10 @@
       if (stageTitle) stageTitle.textContent = item.title;
       if (stageText) stageText.textContent = item.text;
       if (stageMeta) stageMeta.textContent = item.meta;
+      if (stagePhoto) {
+        stagePhoto.setAttribute('src', item.photoSrc);
+        stagePhoto.setAttribute('alt', item.photoAlt);
+      }
       if (stageCta) {
         stageCta.setAttribute('href', item.ctaHref);
         const firstSpan = stageCta.querySelector('span');
