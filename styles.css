@@ -2025,6 +2025,133 @@ img { display: block; max-width: 100%; }
 }
 
 /* ==========================================================================
+   How to Use This Site — 5-Step Resource Mobilisation Guide
+   ========================================================================== */
+.guide-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 1.5rem 3rem;
+  align-items: end;
+  margin-bottom: 2.25rem;
+}
+
+.guide-audiences {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  justify-content: flex-end;
+}
+
+.guide-audience-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.38rem 0.85rem;
+  border-radius: var(--pill);
+  background: var(--clean-cream);
+  border: 1px solid var(--line);
+  color: var(--trust-green);
+}
+
+.guide-steps {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.guide-step {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  gap: 1.25rem;
+  align-items: center;
+  padding: 1.35rem 1.5rem;
+  border-radius: var(--radius-lg);
+  background: var(--clean-cream);
+  border: 1px solid var(--line);
+  transition: transform 0.22s var(--ease), background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.guide-step:hover {
+  transform: translateX(4px);
+  background: var(--surface);
+  border-color: rgba(11, 102, 35, 0.3);
+  box-shadow: var(--shadow-sm);
+}
+
+.guide-step__num {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: var(--ag-green);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.35rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.guide-step:nth-child(even) .guide-step__num {
+  background: var(--trust-green);
+  color: var(--impact-gold);
+}
+
+.guide-step__title {
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: var(--trust-green);
+  margin-bottom: 0.3rem;
+}
+
+.guide-step__desc {
+  font-size: 0.96rem;
+  color: var(--ink-secondary);
+  line-height: 1.6;
+}
+
+.guide-step__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1rem;
+  border-radius: var(--pill);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ag-green);
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.guide-step:hover .guide-step__cta {
+  background: var(--ag-green);
+  border-color: var(--ag-green);
+  color: #ffffff;
+}
+
+@media (max-width: 1060px) {
+  .guide-head {
+    grid-template-columns: 1fr;
+  }
+
+  .guide-audiences {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 720px) {
+  .guide-step {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .guide-step__cta {
+    justify-self: start;
+  }
+}
+
+/* ==========================================================================
    8. FOOTER
    ========================================================================== */
 .footer-stripe {
@@ -2240,6 +2367,497 @@ img { display: block; max-width: 100%; }
   }
 
   .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   Donor Directory — Excel Workbook Download, Spreadsheet Preview & Modal
+   ========================================================================== */
+.workbook-banner {
+  margin-top: 2rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--ag-green);
+  border-radius: var(--radius-xl);
+  padding: 1.45rem 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.workbook-banner__info {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.workbook-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: rgba(11, 102, 35, 0.1);
+  color: var(--ag-green);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+  border: 1px solid rgba(11, 102, 35, 0.2);
+}
+
+.workbook-banner__title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--trust-green);
+  margin-bottom: 0.25rem;
+}
+
+.workbook-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.5rem;
+}
+
+.workbook-pill {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.24rem 0.65rem;
+  border-radius: var(--pill);
+  background: var(--clean-cream);
+  border: 1px solid var(--line);
+  color: var(--ink-secondary);
+}
+
+.workbook-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+/* Donor Controls Toolbar */
+.donor-controls {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.35rem;
+  padding: 1.25rem;
+  border-radius: var(--radius-lg);
+  background: var(--clean-cream);
+  border: 1px solid var(--line);
+}
+
+.donor-controls__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.donor-search-wrap {
+  position: relative;
+  flex: 1 1 280px;
+}
+
+.donor-search-wrap svg {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+.donor-search {
+  width: 100%;
+  padding: 0.72rem 1rem 0.72rem 2.55rem;
+  border-radius: var(--pill);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  font-family: inherit;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.donor-search:focus {
+  outline: none;
+  border-color: var(--ag-green);
+  box-shadow: 0 0 0 3px rgba(11, 102, 35, 0.14);
+}
+
+.donor-select {
+  padding: 0.68rem 1rem;
+  border-radius: var(--pill);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--trust-green);
+}
+
+.view-switcher {
+  display: inline-flex;
+  padding: 0.25rem;
+  border-radius: var(--pill);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+}
+
+.view-btn {
+  border: none;
+  background: transparent;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--pill);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.view-btn.is-active {
+  background: var(--ag-green);
+  color: #ffffff;
+}
+
+.donor-controls__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.donor-count-note {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+/* Excel Sheet Preview Frame */
+.sheet-frame {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.sheet-chrome {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1.15rem;
+  background: var(--trust-green-deep);
+  color: #ffffff;
+  font-size: 0.82rem;
+}
+
+.sheet-tab-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.78rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--impact-gold);
+  font-weight: 700;
+}
+
+.sheet-scroll {
+  overflow: auto;
+  max-height: 620px;
+}
+
+.sheet-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.85rem;
+  min-width: 1180px;
+}
+
+.sheet-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: #eff5ec;
+  color: var(--trust-green);
+  font-weight: 800;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-align: left;
+  padding: 0.85rem 0.85rem;
+  border-bottom: 2px solid rgba(11, 102, 35, 0.25);
+  border-right: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.sheet-table tbody td {
+  padding: 0.82rem 0.85rem;
+  border-bottom: 1px solid var(--line);
+  border-right: 1px solid rgba(27, 58, 27, 0.06);
+  vertical-align: top;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.sheet-table tbody tr:nth-child(even) td {
+  background: #fbfcf9;
+}
+
+.sheet-table tbody tr:hover td {
+  background: #f1f7ee;
+}
+
+.sheet-col-num {
+  width: 52px;
+  text-align: center !important;
+  font-weight: 800;
+  color: var(--ag-green) !important;
+  background: #f6f9f4 !important;
+}
+
+.sheet-donor-name {
+  font-weight: 700;
+  color: var(--trust-green);
+  font-size: 0.9rem;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.cat-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--pill);
+  white-space: nowrap;
+}
+
+.cat-badge--trad {
+  background: rgba(11, 102, 35, 0.1);
+  color: var(--ag-green);
+}
+
+.cat-badge--informal {
+  background: rgba(244, 180, 0, 0.18);
+  color: #825d00;
+}
+
+.cat-badge--multi {
+  background: rgba(27, 58, 27, 0.12);
+  color: var(--trust-green);
+}
+
+.fit-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 800;
+  font-size: 0.78rem;
+  padding: 0.24rem 0.6rem;
+  border-radius: var(--pill);
+  background: rgba(11, 102, 35, 0.12);
+  color: var(--ag-green);
+  white-space: nowrap;
+}
+
+.fit-pill--5 {
+  background: var(--ag-green);
+  color: #ffffff;
+}
+
+.fit-pill--3 {
+  background: rgba(139, 94, 60, 0.14);
+  color: var(--organic-brown);
+}
+
+.sheet-link {
+  color: var(--ag-green);
+  font-weight: 700;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.sheet-link:hover {
+  text-decoration: underline;
+}
+
+.sheet-detail-btn {
+  padding: 0.34rem 0.72rem;
+  border-radius: var(--pill);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--trust-green);
+  white-space: nowrap;
+}
+
+.sheet-detail-btn:hover {
+  background: var(--ag-green);
+  border-color: var(--ag-green);
+  color: #ffffff;
+}
+
+/* Donor Card Grid View */
+.donor-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.donor-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.donor-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.donor-card__title {
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  margin-top: 0.45rem;
+}
+
+.donor-card__meta {
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.89rem;
+  color: var(--ink-secondary);
+}
+
+.donor-card__meta strong {
+  color: var(--trust-green);
+}
+
+.donor-card__foot {
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+/* Donor Detail Modal */
+.donor-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  background: rgba(16, 36, 16, 0.65);
+  backdrop-filter: blur(5px);
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.donor-modal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.donor-modal {
+  width: min(100%, 760px);
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border-radius: var(--radius-xl);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--line);
+}
+
+.donor-modal__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 1.25rem;
+}
+
+.donor-modal__close {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--clean-cream);
+  color: var(--trust-green);
+  font-weight: 800;
+  font-size: 1.1rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.donor-modal__close:hover {
+  background: var(--ag-green);
+  color: #ffffff;
+}
+
+.donor-modal__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.donor-field {
+  background: var(--clean-cream);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+}
+
+.donor-field--full {
+  grid-column: 1 / -1;
+}
+
+.donor-field__label {
+  font-size: 0.71rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--organic-brown);
+  margin-bottom: 0.25rem;
+}
+
+.donor-field__val {
+  font-size: 0.92rem;
+  color: var(--ink);
+  line-height: 1.55;
+  word-break: break-word;
+}
+
+@media (max-width: 900px) {
+  .donor-cards-grid,
+  .donor-modal__grid {
     grid-template-columns: 1fr;
   }
 }

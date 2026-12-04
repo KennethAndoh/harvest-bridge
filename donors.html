@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Donor Directory | HarvestBridge Development Consultancy (HBDC)</title>
-  <meta name="description" content="Explore potential funding organisations and resource partners across three donor categories supporting agriculture and food security in Ghana.">
+  <meta name="description" content="Download and preview the 30-entry Excel Donor Database supporting smallholder farmers' access to finance and markets in Ghana across Traditional, Informal/Non-Traditional, and Multilateral categories.">
   <link rel="icon" type="image/png" href="assets/images/hbdc-mark.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,7 +36,7 @@
 
       <div class="nav-cta-group">
         <a href="challenge.html" class="btn btn--sm btn--ghost">The Challenge</a>
-        <a href="featured-organisation.html" class="btn btn--sm btn--primary">Featured: AGRA</a>
+        <a href="assets/Smallholder_Finance_Markets_Donor_Database.xlsx" download="Smallholder_Finance_Markets_Donor_Database.xlsx" class="btn btn--sm btn--primary">Download Excel</a>
         <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle Menu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
         </button>
@@ -57,7 +57,7 @@
           </div>
           <div class="mobile-drawer__actions">
             <a href="challenge.html" class="btn btn--sm btn--ghost">The Challenge</a>
-            <a href="featured-organisation.html" class="btn btn--sm btn--primary">Featured: AGRA</a>
+            <a href="assets/Smallholder_Finance_Markets_Donor_Database.xlsx" download="Smallholder_Finance_Markets_Donor_Database.xlsx" class="btn btn--sm btn--primary">Download Excel</a>
           </div>
         </div>
       </div>
@@ -72,63 +72,157 @@
           <span>/</span>
           <span>Donor Directory</span>
         </nav>
-        <span class="kicker">Page 03 &middot; Donor Mapping</span>
-        <h1 class="subpage-title">Donor Directory Across Three Funding Categories</h1>
+        <span class="kicker">Page 03 &middot; Donor Mapping &amp; Database</span>
+        <h1 class="subpage-title">Donor Directory &amp; Downloadable Workbook</h1>
         <p class="section-lead">
-          Explore potential funding organisations and resource partners supporting smallholder farmers&rsquo; access to finance, reliable markets, and food security in Ghana.
+          Explore and preview our database of 30 active funders supporting smallholder farmers&rsquo; access to finance and markets in Ghana across Traditional, Informal/Non-Traditional, and Multilateral categories&mdash;or download the full Excel workbook for offline use.
         </p>
+
+        <!-- Excel Workbook Download Banner -->
+        <div class="workbook-banner" data-reveal>
+          <div class="workbook-banner__info">
+            <div class="workbook-icon" aria-hidden="true">XLSX</div>
+            <div>
+              <h2 class="workbook-banner__title">Smallholder Finance &amp; Markets Donor Database (.xlsx)</h2>
+              <p style="font-size: 0.92rem; color: var(--ink-secondary);">
+                Complete 30-donor spreadsheet containing contact points, themes funded, geographical focus, financial instruments, eligibility, past giving in Ghana, source links, and fit ratings.
+              </p>
+              <div class="workbook-meta">
+                <span class="workbook-pill">30 Active Funders</span>
+                <span class="workbook-pill">3 Donor Categories (10 Each)</span>
+                <span class="workbook-pill">16 Assessment Fields</span>
+                <span class="workbook-pill">Checked 04/12/2026</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="workbook-banner__actions">
+            <a href="assets/Smallholder_Finance_Markets_Donor_Database.xlsx" download="Smallholder_Finance_Markets_Donor_Database.xlsx" class="btn btn--primary">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download Excel (.xlsx)</span>
+            </a>
+            <a href="#workbook-preview" class="btn btn--gold">Preview Workbook &darr;</a>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="section section--surface">
+    <!-- Category Summary Cards -->
+    <section class="section section--surface" style="padding-bottom: 1.5rem;">
       <div class="container">
         <div class="subpage-grid subpage-grid--three">
           <article class="info-panel info-panel--accent" data-reveal>
-            <span class="kicker">Category 01</span>
+            <span class="kicker">Category 01 &middot; 10 Donors</span>
             <h2>Traditional Donors</h2>
             <p>
               Bilateral development agencies, international foundations, and grant-making INGOs financing agricultural development and rural livelihoods in Ghana.
             </p>
-            <ul class="panel-list">
-              <li>Structured multi-year grants and technical cooperation.</li>
-              <li>Defined sector priorities, eligibility rules, and reporting standards.</li>
-            </ul>
+            <button type="button" class="site-card__action" style="border:none; background:none; padding:0; color:var(--ag-green); font-weight:700; text-align:left;" data-quick-cat="Traditional">Filter Traditional Donors &rarr;</button>
           </article>
 
           <article class="info-panel info-panel--gold" data-reveal>
-            <span class="kicker">Category 02</span>
+            <span class="kicker">Category 02 &middot; 10 Donors</span>
             <h2>Informal &amp; Non-Traditional Donors</h2>
             <p>
-              Corporate foundations, CSR programmes, financial institutions, trusts, diaspora networks, service clubs, and community-led support initiatives.
+              Corporate foundations, CSR programmes, commercial banks, mining foundations, trusts, and service clubs supporting Ghanaian farmers.
             </p>
-            <ul class="panel-list">
-              <li>Shared-value partnerships, in-kind support, and flexible local giving.</li>
-              <li>Often closer to value-chain actors and local agribusiness ecosystems.</li>
-            </ul>
+            <button type="button" class="site-card__action" style="border:none; background:none; padding:0; color:var(--ag-green); font-weight:700; text-align:left;" data-quick-cat="Informal / Non-Traditional">Filter Informal / Non-Traditional &rarr;</button>
           </article>
 
           <article class="info-panel info-panel--accent" data-reveal>
-            <span class="kicker">Category 03</span>
+            <span class="kicker">Category 03 &middot; 10 Donors</span>
             <h2>Multilateral Institutional Donors</h2>
             <p>
               UN agencies, regional and global development banks, and international funds backing large-scale food security and market-access programmes.
             </p>
-            <ul class="panel-list">
-              <li>Blended finance, concessional lending, grants, and policy partnerships.</li>
-              <li>Broad national or regional agricultural transformation mandates.</li>
-            </ul>
+            <button type="button" class="site-card__action" style="border:none; background:none; padding:0; color:var(--ag-green); font-weight:700; text-align:left;" data-quick-cat="Multilateral Institutional">Filter Multilateral Institutional &rarr;</button>
           </article>
         </div>
+      </div>
+    </section>
 
-        <article class="info-panel info-panel--cream" style="margin-top: 1.75rem;" data-reveal>
-          <span class="kicker">Evaluation Framework</span>
-          <h3>How HBDC Assesses Every Donor Entry</h3>
-          <p>
-            In line with our research objectives, each mapped donor profile is evaluated across funding priorities, geographical focus, financial instruments, eligibility requirements, application processes, evidence of past giving in Ghana, verification date, and overall strategic fit.
+    <!-- Interactive Excel Workbook Preview Section -->
+    <section class="section section--surface" id="workbook-preview" style="padding-top: 2rem;">
+      <div class="container">
+        <div data-reveal style="margin-bottom: 1.5rem;">
+          <span class="kicker">Live Workbook Preview</span>
+          <h2 class="section-heading" style="font-size: clamp(1.7rem, 2.8vw, 2.3rem);">Preview &amp; Filter the Donor Database</h2>
+          <p class="section-lead">
+            Inspect the complete Excel spreadsheet right on this page. Switch between the full spreadsheet view and card view, or click <strong>Full Details</strong> on any donor to view all 16 fields.
           </p>
-        </article>
+        </div>
 
-        <div class="feature-photo-banner" data-reveal>
+        <div class="donor-controls" data-reveal>
+          <div class="donor-controls__top">
+            <div class="donor-search-wrap">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="search" id="donor-search" class="donor-search" placeholder="Search donor name, theme, region, or past project in Ghana..." aria-label="Search donors">
+            </div>
+
+            <select id="donor-fit-filter" class="donor-select" aria-label="Filter by Fit Rating">
+              <option value="0">All Fit Ratings (1&ndash;5)</option>
+              <option value="5">Top Fit Only (5 / 5)</option>
+              <option value="4">High Fit (4+ / 5)</option>
+            </select>
+
+            <div class="view-switcher" role="group" aria-label="Preview Display Mode">
+              <button type="button" class="view-btn is-active" data-view-mode="table">Spreadsheet View</button>
+              <button type="button" class="view-btn" data-view-mode="cards">Card View</button>
+            </div>
+          </div>
+
+          <div class="donor-controls__bottom">
+            <div class="team-filters" role="group" aria-label="Filter by Donor Category">
+              <button type="button" class="filter-pill is-active" data-donor-cat="all">All (30)</button>
+              <button type="button" class="filter-pill" data-donor-cat="Traditional">Traditional (10)</button>
+              <button type="button" class="filter-pill" data-donor-cat="Informal / Non-Traditional">Informal / Non-Traditional (10)</button>
+              <button type="button" class="filter-pill" data-donor-cat="Multilateral Institutional">Multilateral Institutional (10)</button>
+            </div>
+            <div class="donor-count-note" id="donor-count-note" aria-live="polite">Showing 30 of 30 donors</div>
+          </div>
+        </div>
+
+        <!-- Spreadsheet Table Preview -->
+        <div class="sheet-frame" id="donor-table-wrap" data-reveal>
+          <div class="sheet-chrome">
+            <span class="sheet-tab-badge">Sheet: Donor Database (30)</span>
+            <span style="opacity: 0.85;">Scroll horizontally to inspect all spreadsheet columns or click &ldquo;Full Details&rdquo;</span>
+          </div>
+          <div class="sheet-scroll">
+            <table class="sheet-table" aria-label="Smallholder Finance and Markets Donor Database Preview">
+              <thead>
+                <tr>
+                  <th class="sheet-col-num">No.</th>
+                  <th>Donor Name</th>
+                  <th>Category</th>
+                  <th>Fit (1&ndash;5)</th>
+                  <th>Sector &amp; Themes Funded</th>
+                  <th>Geographical Focus</th>
+                  <th>Funding Form</th>
+                  <th>Who Can Apply</th>
+                  <th>How to Apply</th>
+                  <th>Evidence of Past Giving in Ghana</th>
+                  <th>Ghana Contact Point</th>
+                  <th>Fit Analysis</th>
+                  <th>Links &amp; Details</th>
+                </tr>
+              </thead>
+              <tbody id="donor-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Card View Container -->
+        <div class="donor-cards-grid" id="donor-cards-wrap" hidden></div>
+
+        <div class="feature-photo-banner" style="margin-top: 2.25rem;" data-reveal>
           <img src="assets/images/WORK3.jpg" alt="Farmers on a green tractor representing agricultural finance and mechanisation">
           <div class="feature-photo-banner__body">
             <span class="kicker" style="margin-bottom: 0;">Resource Mobilisation Impact</span>
@@ -146,6 +240,24 @@
       </div>
     </section>
   </main>
+
+  <!-- Donor Full Details Modal -->
+  <div class="donor-modal-backdrop" id="donor-modal" role="dialog" aria-modal="true" aria-labelledby="dm-title" aria-hidden="true">
+    <div class="donor-modal">
+      <div class="donor-modal__head">
+        <div>
+          <span class="kicker" id="dm-cat" style="margin-bottom: 0.4rem;">Donor Profile</span>
+          <h2 id="dm-title" style="font-family: var(--font-display); font-size: 1.55rem;">Donor Name</h2>
+        </div>
+        <button type="button" class="donor-modal__close" id="dm-close" aria-label="Close donor details">&times;</button>
+      </div>
+      <div class="donor-modal__grid" id="dm-grid"></div>
+      <div style="margin-top: 1.35rem; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.65rem;">
+        <a href="#" id="dm-website" target="_blank" rel="noopener noreferrer" class="btn btn--sm btn--primary">Visit Official Website &nearr;</a>
+        <a href="#" id="dm-source" target="_blank" rel="noopener noreferrer" class="btn btn--sm btn--ghost">Primary Source Link &nearr;</a>
+      </div>
+    </div>
+  </div>
 
   <div class="footer-stripe" aria-hidden="true"></div>
   <footer class="site-footer">
@@ -191,6 +303,9 @@
       </div>
     </div>
   </footer>
+
+  <script src="donors-data.js"></script>
+  <script src="donors.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
