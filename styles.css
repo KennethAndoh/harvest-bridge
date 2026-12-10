@@ -1226,7 +1226,7 @@ img { display: block; max-width: 100%; }
   padding: 1.65rem;
   display: flex;
   flex-direction: column;
-  gap: 0.95rem;
+  gap: 1rem;
   transition: transform 0.22s var(--ease), box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
@@ -1247,18 +1247,18 @@ img { display: block; max-width: 100%; }
 .member-card__top {
   display: flex;
   align-items: center;
-  gap: 0.95rem;
+  gap: 1.1rem;
 }
 
 .member-avatar {
-  width: 54px;
-  height: 54px;
-  border-radius: 14px;
+  width: 96px;
+  height: 96px;
+  border-radius: 18px;
   display: grid;
   place-items: center;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.15rem;
+  font-size: 1.65rem;
   color: #fff;
   background: linear-gradient(135deg, var(--ag-green), var(--trust-green));
   flex-shrink: 0;
@@ -1272,10 +1272,33 @@ img { display: block; max-width: 100%; }
   background: linear-gradient(135deg, #3c8d30, var(--ag-green));
 }
 
+.member-avatar--photo {
+  width: 96px;
+  height: 96px;
+  border-radius: 18px;
+  overflow: hidden;
+  padding: 0;
+  background: var(--clean-cream);
+  border: 2px solid rgba(11, 102, 35, 0.22);
+  box-shadow: var(--shadow-sm);
+}
+
+.member-avatar--photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  display: block;
+}
+
+.member-avatar--photo img.member-photo--mercy {
+  object-position: center 39%;
+}
+
 .member-card__name {
   font-family: var(--font-display);
   font-size: 1.18rem;
-  margin-bottom: 0.22rem;
+  margin-bottom: 0.28rem;
 }
 
 .member-card__role {
@@ -1284,7 +1307,7 @@ img { display: block; max-width: 100%; }
   font-weight: 700;
   color: var(--ag-green);
   background: rgba(11, 102, 35, 0.08);
-  padding: 0.22rem 0.65rem;
+  padding: 0.24rem 0.68rem;
   border-radius: var(--pill);
 }
 
@@ -1605,7 +1628,64 @@ img { display: block; max-width: 100%; }
   font-weight: 500;
 }
 
-/* Featured Organisation: AGRA Ghana Justification Layout */
+/* Featured Organisation: Food and Agriculture Organization (FAO) Layout */
+.fao-logo-box {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.fao-logo-box img {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  object-fit: contain;
+}
+
+.speaker-card {
+  margin-top: 1.5rem;
+  background: linear-gradient(155deg, var(--trust-green) 0%, var(--trust-green-deep) 100%);
+  color: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1.75rem;
+  display: grid;
+  gap: 0.65rem;
+  box-shadow: var(--shadow-sm);
+  border-left: 4px solid var(--impact-gold);
+}
+
+.speaker-card__kicker {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--impact-gold);
+}
+
+.speaker-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  color: #ffffff;
+}
+
+.speaker-card__role {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--growth-green);
+}
+
+.speaker-card p {
+  font-size: 0.96rem;
+  color: rgba(248, 249, 246, 0.88);
+  line-height: 1.65;
+}
+
+/* Featured Organisation Spotlight Grid */
 .agra-grid {
   display: grid;
   grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
@@ -1688,10 +1768,17 @@ img { display: block; max-width: 100%; }
   gap: 1.1rem;
 }
 
-.agra-narrative p {
+.agra-narrative > p {
   color: var(--ink-secondary);
   font-size: 1.01rem;
   line-height: 1.72;
+}
+
+.agra-narrative .speaker-card p,
+.speaker-card p {
+  font-size: 0.98rem;
+  color: rgba(248, 249, 246, 0.94);
+  line-height: 1.65;
 }
 
 .agra-narrative__closing {
@@ -2859,6 +2946,282 @@ img { display: block; max-width: 100%; }
   .donor-cards-grid,
   .donor-modal__grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   Featured Organisation — Lazy Video Facade & Interview Q&A Section
+   ========================================================================== */
+.interview-block {
+  margin-top: 3rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.clarification-note {
+  margin-top: 1rem;
+  padding: 0.95rem 1.25rem;
+  border-radius: var(--radius-md);
+  background: #fffcf2;
+  border: 1px solid rgba(244, 180, 0, 0.45);
+  border-left: 4px solid var(--impact-gold);
+  font-size: 0.92rem;
+  color: var(--trust-green);
+  font-weight: 600;
+}
+
+.video-stage {
+  margin-top: 1.5rem;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: var(--trust-green-deep);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--line);
+}
+
+.video-stage video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: #000;
+}
+
+.video-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  padding: 0;
+  background: none;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: #ffffff;
+}
+
+.video-poster__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.45) saturate(1.05);
+  transition: transform 0.5s var(--ease), filter 0.35s ease;
+}
+
+.video-poster:hover .video-poster__bg {
+  transform: scale(1.03);
+  filter: brightness(0.38) saturate(1.1);
+}
+
+.video-poster__overlay {
+  position: relative;
+  z-index: 2;
+  padding: 1.5rem;
+  display: grid;
+  justify-items: center;
+  gap: 0.85rem;
+  max-width: 560px;
+}
+
+.video-play-btn {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: var(--impact-gold);
+  color: var(--trust-green-deep);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+  transition: transform 0.22s var(--ease), background-color 0.2s ease;
+}
+
+.video-poster:hover .video-play-btn {
+  transform: scale(1.08);
+  background: #ffc524;
+}
+
+.video-poster__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.3vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.video-poster__meta {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: rgba(248, 249, 246, 0.88);
+  background: rgba(16, 36, 16, 0.72);
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--pill);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* Interview Questions Explorer */
+.interview-qa-wrap {
+  margin-top: 2.5rem;
+}
+
+.interview-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.35rem;
+}
+
+.qa-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.qa-item {
+  background: var(--clean-cream);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.qa-item[open] {
+  background: var(--surface);
+  border-color: rgba(11, 102, 35, 0.28);
+  box-shadow: var(--shadow-sm);
+}
+
+.qa-item[hidden] {
+  display: none;
+}
+
+.qa-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 1.15rem 1.35rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.9rem;
+  align-items: center;
+  font-weight: 700;
+  color: var(--trust-green);
+  font-size: 0.98rem;
+}
+
+.qa-summary::-webkit-details-marker {
+  display: none;
+}
+
+.qa-num {
+  padding: 0.24rem 0.62rem;
+  border-radius: 8px;
+  background: rgba(11, 102, 35, 0.1);
+  color: var(--ag-green);
+  font-size: 0.76rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.qa-item[open] .qa-num {
+  background: var(--ag-green);
+  color: #ffffff;
+}
+
+.qa-chevron {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(27, 58, 27, 0.06);
+  color: var(--trust-green);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  transition: transform 0.22s ease, background-color 0.2s ease;
+}
+
+.qa-item[open] .qa-chevron {
+  transform: rotate(180deg);
+  background: rgba(11, 102, 35, 0.12);
+  color: var(--ag-green);
+}
+
+.qa-body {
+  padding: 0 1.35rem 1.25rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.qa-section-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--organic-brown);
+}
+
+.qa-body p {
+  color: var(--ink-secondary);
+  font-size: 0.96rem;
+  line-height: 1.68;
+}
+
+.qa-note {
+  font-style: italic;
+  font-size: 0.88rem !important;
+  color: var(--ink-muted) !important;
+  padding: 0.65rem 0.9rem;
+  border-radius: 10px;
+  background: var(--clean-cream);
+  border-left: 3px solid var(--impact-gold);
+}
+
+.qa-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.qa-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  min-width: 540px;
+}
+
+.qa-table th,
+.qa-table td {
+  padding: 0.7rem 0.85rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.qa-table th {
+  background: #eff5ec;
+  color: var(--trust-green);
+  font-weight: 800;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+@media (max-width: 660px) {
+  .qa-summary {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    padding: 1rem;
+    font-size: 0.92rem;
+  }
+
+  .video-play-btn {
+    width: 64px;
+    height: 64px;
   }
 }
 

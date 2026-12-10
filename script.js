@@ -102,9 +102,9 @@
     },
     {
       label: 'Featured Organisation',
-      title: 'AGRA & Practical Resource Mobilisation',
+      title: 'FAO & Agricultural Resource Mobilisation',
       text:
-        'Explore AGRA’s contribution to agricultural transformation in Ghana alongside practical lessons on funding partnerships and donor stewardship.',
+        'Explore the Food and Agriculture Organization (FAO)’s multilateral work in Ghana alongside insights from Agricultural Economist Dr. Asiedu Nunoo.',
       meta: 'Page 04 Spotlight',
       ctaText: 'Go to Featured Organisation',
       ctaHref: 'featured-organisation.html',
@@ -312,7 +312,66 @@
   });
 
   /* ========================================================================
-     7. Scroll Reveal Observer
+     7. Featured Organisation — Lazy Video Facade & Interview Q&A Controls
+     ======================================================================== */
+  const videoStage = document.getElementById('interview-video-stage');
+  const videoTrigger = document.getElementById('interview-video-trigger');
+
+  if (videoStage && videoTrigger) {
+    videoTrigger.addEventListener('click', () => {
+      const src = videoStage.dataset.videoSrc;
+      if (!src) return;
+      const video = document.createElement('video');
+      video.controls = true;
+      video.autoplay = true;
+      video.playsInline = true;
+      video.preload = 'metadata';
+
+      const source = document.createElement('source');
+      source.src = src;
+      source.type = 'video/mp4';
+      video.appendChild(source);
+
+      videoStage.innerHTML = '';
+      videoStage.appendChild(video);
+      video.focus();
+    });
+  }
+
+  const qaFilterBtns = Array.from(document.querySelectorAll('[data-qa-filter]'));
+  const qaItems = Array.from(document.querySelectorAll('.qa-item'));
+  const qaToggleAllBtn = document.getElementById('qa-toggle-all');
+
+  if (qaFilterBtns.length && qaItems.length) {
+    qaFilterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const sec = btn.dataset.qaFilter;
+        qaFilterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+
+        qaItems.forEach((item) => {
+          const match = sec === 'all' || item.dataset.qaSec === sec;
+          item.hidden = !match;
+          if (sec !== 'all' && match) {
+            item.open = true;
+          }
+        });
+      });
+    });
+  }
+
+  if (qaToggleAllBtn && qaItems.length) {
+    qaToggleAllBtn.addEventListener('click', () => {
+      const visibleItems = qaItems.filter((item) => !item.hidden);
+      const anyClosed = visibleItems.some((item) => !item.open);
+      visibleItems.forEach((item) => {
+        item.open = anyClosed;
+      });
+      qaToggleAllBtn.textContent = anyClosed ? 'Collapse All' : 'Expand All';
+    });
+  }
+
+  /* ========================================================================
+     8. Scroll Reveal Observer
      ======================================================================== */
   const revealItems = Array.from(document.querySelectorAll('[data-reveal]'));
 
